@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style>
+    .theme-switch-wrapper {
+      display: flex;
+      align-items: center;
+    }
+
+    .theme-switch {
+      display: inline-block;
+      height: 30px;
+      position: relative;
+      width: 60px;
+    }
+
+    .theme-switch input {
+      display: none;
+    }
+
+    .slider {
+      background-color: #1e293b;
+      bottom: 0;
+      cursor: pointer;
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+      transition: .4s;
+      border: 1px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 5px;
+    }
+
+    .slider i {
+      font-size: 12px;
+      color: #38bdf8;
+    }
+
+    .slider:before {
+      background-color: #38bdf8;
+      bottom: 3px;
+      content: "";
+      height: 22px;
+      left: 4px;
+      position: absolute;
+      transition: .4s;
+      width: 22px;
+      z-index: 2;
+    }
+
+    .slider.round {
+      border-radius: 34px;
+    }
+
+    .slider.round:before {
+      border-radius: 50%;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(28px);
+      background-color: #fff;
+    }
+
+    #downloadBtn {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      border: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+    }
+
+    #downloadBtn:hover {
+      transform: scale(1.1) rotate(-2deg);
+      /* Chhota sa rotation effect */
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.6);
+    }
+
+    .text-success {
+      color: #10b981 !important;
+      /* Premium Green */
+      font-weight: 500;
+      animation: fadeInUp 0.5s ease-in;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    <section id="hero" class="d-flex align-items-center" style="min-height: 90vh;"><div class="container"><div class="row align-items-center flex-column-reverse flex-lg-row"><div class="col-lg-7 text-center text-lg-start mt-5 mt-lg-0" data-aos="fade-right"><h1 class="hero-heading display-3 fw-bold">Crafting Code,
+    <br><span class="text-gradient">Solving Problems.</span></h1><h3 class="h4 text-primary mb-4 mt-2">Sonam Yadav — <span class="typing-text"></span></h3><p class="hero-subtext lead mb-5 pe-lg-5">I don't just write code; I build solutions. Currently a 6th-semester CS student 
+ dedicated to bridging the gap between local business needs and high-tech web platforms using Flask and Modern UI. </p><div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3"><a href="#projects" class="btn-premium px-5 py-3">View My Work <i class="fa-solid fa-arrow-right ms-2"></i></a><a href="#contact" class="btn btn-outline-primary btn-lg px-5 py-3 border-2 rounded-pill shadow-sm">Let's Talk
+ </a></div></div><div class="col-lg-5 text-center px-4 px-lg-0" data-aos="zoom-in" data-aos-delay="300"><div class="hero-img-wrapper"><img src="https://i.ibb.co/WNRBV0sR/your-image.png" alt="Sonam Yadav" class="profile-img floating"></div></div></div></div></section>
+
+    /* Custom Input Styling */
+    .custom-input {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: white !important;
+      border-radius: 10px !important;
+    }
+
+    .custom-input:focus {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3) !important;
+    }
+
+    /* Glow Button */
+    .glow-button {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border: none;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .glow-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+    }
+
+    /* Social Icons */
+    .social-icon {
+      font-size: 2rem;
+      color: #a0aec0;
+      margin: 0 15px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      color: #38bdf8;
+      transform: translateY(-5px);
+    }
+
+    /* 1. Navbar Glassmorphism Styling */
+    .custom-navbar {
+      background: rgba(15, 23, 42, 0.8);
+      /* Semi-transparent navy */
+      backdrop-filter: blur(15px);
+      /* Strong blur effect */
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 15px 0;
+      transition: all 0.4s ease;
+    }
+
+    /* 2. Nav Link Hover Effects */
+    .nav-link {
+      color: #a0aec0 !important;
+      font-weight: 500;
+      margin: 0 10px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #38bdf8 !important;
+      /* Cyan on hover */
+    }
+
+    /* 3. Underline Animation on Hover */
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: #38bdf8;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* 4. Brand Logo Glow */
+    .navbar-brand {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    /* 1. Global Styles (Dark Tech Theme) */
+    body {
+      background-color: #0f172a;
+      /* Deep Navy Blue */
+      color: #a0aec0;
+      /* Soft Gray Text */
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* 2. Primary Accent Color (Neon Cyan) */
+    .text-primary {
+      color: #38bdf8 !important;
+    }
+
+    /* 3. Glassmorphism Card Style (The "Shabd Sangrah" Look) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      /* Translucent background */
+      backdrop-filter: blur(10px);
+      /* Blur effect */
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      /* Subtle border */
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      padding: 2rem;
+    }
+
+    /* 4. Hover Effect for Glass Cards (Neon Glow) */
+    .glass-card:hover {
+      transform: translateY(-5px);
+      /* Gentle float up */
+      border-color: #38bdf8;
+      /* Cyan border on hover */
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+      /* Soft glow shadow */
+    }
+
+    /* 5. Gradient Text for Titles */
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .timeline {
+      position: relative;
+      border-left: 2px solid #38bdf8;
+      margin: 0 auto;
+      padding: 20px 0;
+      width: 80%;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      padding-left: 40px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -9px;
+      top: 10px;
+      width: 16px;
+      height: 16px;
+      background: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonam Yadav | Portfolio</title>
+
+  <!-- Google Fonts: Outfit for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- FontAwesome 6 icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS Animation CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <style>
+    /* VARIABLES: STRICT MANDATES */
+    :root {
+      --bg-dark: #0a1327;
+      /* Deep Dark Navy */
+      --accent-cyan: #38bdf8;
+      /* Cyan */
+      --accent-indigo: #818cf8;
+      /* Indigo */
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+
+      /* Glassmorphism Variables */
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    /* LIGHT THEME VARIABLES */
+    [data-theme="light"] {
+      --bg-dark: #f8fafc;
+      --accent-cyan: #0ea5e9;
+      --accent-indigo: #6366f1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --glass-bg: rgba(0, 0, 0, 0.05);
+      --glass-border: rgba(0, 0, 0, 0.15);
+    }
+
+    /* GLOBAL STYLES */
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+
+      /* Subtle radiant glow in the background for high-end feel */
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.08) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* CUSTOM GRADIENTS & TEXT FX */
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 3.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-cyan), transparent);
+      border-radius: 2px;
+    }
+
+    /* GLASSMORPHISM COMPONENT */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 15px 35px rgba(56, 189, 248, 0.15);
+    }
+
+    /* BUTTONS */
+    .btn-premium {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      color: #fff;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-premium:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+      color: #fff;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(15, 23, 42, 0.8) !important;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main) !important;
+      letter-spacing: 1px;
+    }
+
+    .navbar-brand span {
+      color: var(--accent-cyan);
+    }
+
+    .nav-link {
+      color: var(--text-muted) !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-left: 1.5rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: var(--accent-cyan);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-main) !important;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .navbar-toggler {
+      border-color: var(--glass-border);
+      background: var(--glass-bg);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    /* SECTIONS LAYOUT */
+    section {
+      padding: 110px 0;
+      position: relative;
+    }
+
+    /* HERO SECTION */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-heading {
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtext {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--text-muted);
+      font-weight: 400;
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .profile-img {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--accent-cyan);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+      animation: floatAvatar 6s ease-in-out infinite, pulseGlow 4s alternate infinite;
+    }
+
+    @keyframes floatAvatar {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+      }
+
+      100% {
+        box-shadow: 0 0 60px rgba(129, 140, 248, 0.6);
+      }
+    }
+
+    /* SKILLS SECTION */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-box {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.2rem;
+      transition: transform 0.4s ease, filter 0.4s ease;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4));
+    }
+
+    .skill-box:hover .skill-icon {
+      transform: scale(1.2) translateY(-5px);
+      filter: drop-shadow(0 0 25px rgba(129, 140, 248, 0.8));
+    }
+
+    .skill-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* PROJECTS SECTION */
+    .glass-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+      border-color: #38bdf8;
+    }
+
+    .project-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .project-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/2;
+    }
+
+    .card-img-top {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .project-card:hover .card-img-top {
+      transform: scale(1.08);
+    }
+
+    .project-content {
+      padding: 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-pill {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-cyan);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* BADGES */
+    .badge-status {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      z-index: 2;
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.8);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-wip {
+      background: rgba(245, 158, 11, 0.8);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+    }
+
+    /* CONTACT SECTION */
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      font-size: 1.8rem;
+      margin: 0 15px;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .social-link:hover {
+      transform: scale(1.15) translateY(-5px);
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 15px 30px rgba(56, 189, 248, 0.4);
+    }
+
+    footer {
+      border-top: 1px solid var(--glass-border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="particles-js" style="position: fixed; width: 100%; height: 100%; z-index: -1;"></div>
+
+  <!-- ================= NAV ================= -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark custom-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <span class="text-primary">SONAM</span> YADAV
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto text-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="theme-switch-wrapper ms-lg-4">
+          <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+              <i class="fas fa-moon"></i>
+              <i class="fas fa-sun"></i>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section id="hero" class="d-flex align-items-center" style="min-height: 90vh;">
+    <div class="container">
+      <div class="row align-items-center flex-column-reverse flex-lg-row">
+
+        <div class="col-lg-7 text-center text-lg-start mt-5 mt-lg-0" data-aos="fade-right">
+          <h1 class="hero-heading display-3 fw-bold">
+            SONAM YADAV ,<br>
+            <span class="text-gradient">Computer Science Engineer.</span>
+          </h1>
+          <h3 class="h4 text-primary mb-4 mt-2">
+            Sonam Yadav — <span class="typing-text"></span>
+          </h3>
+          <p class="hero-subtext lead mb-5 pe-lg-5">
+            I don't just write code; I build solutions. Currently a 6th-semester CS student
+            dedicated to bridging the gap between local business needs and high-tech
+            web platforms using Flask and Modern UI.
+          </p>
+          <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center justify-content-lg-start gap-3 mt-4">
+            <a href="#projects" class="btn-premium px-4 py-3">
+              View My Work <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+            <a href="#contact" class="btn btn-outline-primary px-4 py-3 border-2 rounded-pill shadow-sm" style="color: #38bdf8; border-color: #38bdf8; font-weight: 500;">
+              Let's Talk
+            </a>
+            <a href="path/to/your/CV.pdf" download="Sonam_Yadav_CV" class="btn btn-premium px-4 py-3 gap-2" id="downloadBtn">
+              <i class="fa-solid fa-file-arrow-down me-2"></i> Download Resume
+            </a>
+          </div>
+          <p id="downloadStatus" class="mt-3 text-success small text-center text-lg-start fw-bold" style="display: none;">
+              <i class="fa-solid fa-circle-check"></i> Resume Downloaded! Thanks for checking.
+          </p>
+        </div>
+
+        <div class="col-lg-5 text-center px-4 px-lg-0" data-aos="zoom-in" data-aos-delay="300">
+          <div class="hero-img-wrapper">
+            <img src="https://i.ibb.co/vCMLXhDM/Whats-App-Image-2026-03-27-at-8-23-13-PM.jpg" alt="Sonam Yadav"
+              class="profile-img floating">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="education" class="py-5">
+    <div class="container">
+      <h2 class="text-center gradient-text mb-5" data-aos="zoom-in">My Journey</h2>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-dot"></div>
+          <div class="glass-card">
+            <h4 class="text-primary">B.Tech - Computer Science</h4>
+            <p class="text-white mb-0">6th Semester | 2023-2027</p>
+            <small>Currently focusing on Advance Python Development ,Flask,Data science,AI,ML and Multi-vendor
+              architectures.</small>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-dot"></div>
+          <div class="glass-card">
+            <h4 class="text-primary">Intermediate (12th)</h4>
+            <p class="text-white mb-0">Completed through CBSE Board</p>
+            <small>Passed with a strong focus on Mathematics and Physics.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="about" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="glass-card p-4 p-md-5">
+        <div class="row align-items-center">
+          <div class="col-lg-7 mb-5 mb-lg-0 pr-lg-5">
+            <h3 class="mb-4 text-gradient" style="font-weight: 700;">Backend logic meets premium design.</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1.5rem;">
+              "Hi! I'm Sonam Yadav, a Computer Science student who loves to build things that actually work. Based
+              in
+              UP, I spend most of my time in VS Code, experimenting with Python and Flask. For me, coding isn't just
+              about syntax; it's about solving local challenges—like helping a textile hub go digital. From managing
+              intricate library records in Shabd Sangrah to designing multi-shop architectures, I’m always ready for
+              the
+              next big challenge. Let's build something awesome together!"
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 0;">
+              While my core strength lies in Python and Flask ecosystems, I heavily value full-stack coherence. I
+              believe the best applications are those where powerful logic runs invisibly behind a stunning,
+              user-centric glassmorphic aesthetic.
+            </p>
+          </div>
+          <div class="col-lg-5 text-center">
+            <div class="position-relative d-inline-block">
+              <img src="https://i.ibb.co/TFrnDpt/Whats-App-Image-2026-03-27-at-7-43-27-PM.jpg" alt="About Profile"
+                class="img-fluid rounded"
+                style="border: 1px solid var(--glass-border); border-radius: 24px !important; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <section id="education" class="py-5">
+  </section>
+
+  <section id="skills">
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="py-5">
+      <div class="container">
+        <h2 class="text-center gradient-text mb-5" data-aos="fade-up">Technical Proficiency</h2>
+
+        <div class="row g-4">
+          <div class="col-md-6" data-aos="fade-right">
+            <div class="glass-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span><i class="fab fa-python text-primary me-2"></i> Python & Flask</span>
+                <span class="text-white">85%</span>
+              </div>
+              <div class="progress" style="height: 8px; background: rgba(255,255,255,0.1);">
+                <div class="progress-bar bg-primary" data-aos="slide-right" data-aos-delay="200" role="progressbar"
+                  style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <p class="small mt-2 text-muted">Core logic development, API creation, and Jinja2 templating.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6" data-aos="fade-left">
+            <div class="glass-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span><i class="fab fa-html5 text-primary me-2"></i> HTML, CSS & Bootstrap</span>
+                <span class="text-white">80%</span>
+              </div>
+              <div class="progress" style="height: 8px; background: rgba(255,255,255,0.1);">
+                <div class="progress-bar bg-primary" data-aos="slide-right" data-aos-delay="200" role="progressbar"
+                  style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <p class="small mt-2 text-muted">Designing responsive layouts and modern UI components.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6" data-aos="fade-right">
+            <div class="glass-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span><i class="fas fa-database text-primary me-2"></i> MySQL / SQL</span>
+                <span class="text-white">75%</span>
+              </div>
+              <div class="progress" style="height: 8px; background: rgba(255,255,255,0.1);">
+                <div class="progress-bar bg-primary" data-aos="slide-right" data-aos-delay="200" role="progressbar"
+                  style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <p class="small mt-2 text-muted">Database schema design and CRUD operations.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6" data-aos="fade-left">
+            <div class="glass-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span><i class="fab fa-git-alt text-primary me-2"></i> Git, GitHub & VS Code</span>
+                <span class="text-white">90%</span>
+              </div>
+              <div class="progress" style="height: 8px; background: rgba(255,255,255,0.1);">
+                <div class="progress-bar bg-primary" data-aos="slide-right" data-aos-delay="200" role="progressbar"
+                  style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <p class="small mt-2 text-muted">Version control, deployment on Render, and daily development workflow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" data-aos="fade-up">
+      <div class="container">
+        <h2 class="section-title">Featured Work</h2>
+
+        <div class="row g-5">
+          <!-- Project 1: Shabd Sangrah -->
+          <div class="col-lg-6">
+            <div class="glass-card project-card">
+              <div class="project-img-wrapper">
+                <span class="badge-status badge-live"><i class="fa-solid fa-circle me-2"
+                    style="font-size: 8px;"></i>Live</span>
+                <img src="https://i.ibb.co/BKNP1nVr/Screenshot-2026-03-27-190041.png" alt="Shabd Sangrah"
+                  class="card-img-top">
+              </div>
+              <div class="project-content">
+                <h3 class="project-title">Shabd Sangrah</h3>
+                <p class="text-gradient fw-bold mb-3" style="font-size: 0.9rem; letter-spacing: 1px;">LIBRARY
+                  MANAGEMENT
+                  SYSTEM</p>
+                <p class="project-desc">
+                  A fully functional web-based solution to digitize library operations. Developed backend tracking for
+                  books and students with secure admin/student routing, deployed publically on Render.
+                </p>
+                <div class="tech-stack">
+                  <span class="tech-pill">Flask</span>
+                  <span class="tech-pill">Jinja2</span>
+                  <span class="tech-pill">Python</span>
+                  <span class="tech-pill">MySQL</span>
+                  <span class="tech-pill">Render</span>
+                </div>
+                <a href="https://github.com/sonamyadav001" target="_blank"
+                  class="btn-premium w-100 justify-content-center mt-3">
+                  Source Code <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Nisha Vastralaya -->
+          <div class="col-lg-6">
+            <div class="glass-card project-card">
+              <div class="project-img-wrapper">
+                <span class="badge-status badge-wip"><i class="fa-solid fa-clock me-2"></i>In Progress</span>
+                <img src="https://i.ibb.co/fYJ1md9g/Screenshot-2026-03-27-193346.png" alt="Nisha Vastralaya"
+                  class="card-img-top">
+              </div>
+              <div class="project-content">
+                <h3 class="project-title">Nisha Vastralaya</h3>
+                <p class="text-gradient fw-bold mb-3" style="font-size: 0.9rem; letter-spacing: 1px;">MULTI-VENDOR
+                  TEXTILE
+                  HUB</p>
+                <p class="project-desc">
+                  An e-commerce model designed for localized textile ecosystems. Highlighting extreme logic
+                  complexity:
+                  architecting independent vendor platforms, centralized search, and sales analytics routing.
+                </p>
+                <div class="tech-stack">
+                  <span class="tech-pill">Flask</span>
+                  <span class="tech-pill">System Architecture</span>
+                  <span class="tech-pill">MySQL</span>
+                  <span class="tech-pill">RBAC</span>
+                </div>
+                <a href="https://github.com/sonamyadav001" target="_blank"
+                  class="btn-premium w-100 justify-content-center mt-3"
+                  style="background: var(--glass-bg); border: 1px solid var(--glass-border);">
+                  View GitHub <i class="fa-solid fa-code-branch"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" data-aos="fade-up">
+      <div class="container text-center">
+        <div class="glass-card p-5 mx-auto" style="max-width: 800px;">
+          <h2 class="section-title mx-auto text-center" style="margin-bottom: 1.5rem;">Let's Create</h2>
+          <p class="mb-5 text-muted" style="font-size: 1.2rem; max-width: 600px; color: #f8fafc; margin: 0 auto;">
+            Whether it's a backend scalability problem or a full-stack project, let's connect and build the next
+            premium
+            application.
+          </p>
+
+          <div class="d-flex justify-content-center flex-wrap mt-4">
+            <a href="https://github.com/sonamyadav001" target="_blank" class="social-link" title="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/sonam-yadav-0b4a4b2a0/&authuser=1" class="social-link"
+              title="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:sonamyadav72503@gmail.com" class="social-link" title="Email">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          </div>
+
+          <a href="https://github.com/sonamyadav001" target="_blank" class="btn-premium mt-5">
+            Follow @sonamyadav001 <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="py-5" data-aos="fade-up">
+      <div class="container">
+        <h2 class="text-center gradient-text mb-5">Let's Connect</h2>
+        <div class="row justify-content-center">
+          <div class="col-md-8">
+            <div class="glass-card p-4">
+              <form action="https://formspree.io/f/xnjonkez" method="POST">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="text-white mb-2">Your Name</label>
+                    <input type="text" name="name" class="form-control custom-input" placeholder="Sona Yadav" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="text-white mb-2">Your Email</label>
+                    <input type="email" name="_replyto" class="form-control custom-input" placeholder="name@example.com"
+                      required>
+                  </div>
+                  <div class="col-12">
+                    <label class="text-white mb-2">Message</label>
+                    <textarea name="message" class="form-control custom-input" rows="4"
+                      placeholder="Hi Sonam, I saw your project Nisha Vastralaya..." required></textarea>
+                  </div>
+                  <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-primary px-5 py-2 fw-bold glow-button">Send Message</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5" data-aos="zoom-in">
+          <a href="https://github.com/sonamyadav001" target="_blank" class="social-icon"><i
+              class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/sonam-yadav-0b4a4b2a0/" target="_blank" class="social-icon"><i
+              class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+      <script>
+        var typed = new Typed('.typing-text', {
+          strings: ['B.Tech CS Student', 'Flask Developer', 'Python Enthusiast'],
+          typeSpeed: 100, backSpeed: 60, loop: true
+        });
+      </script>
+      <div class="container">
+        <p class="mb-1">Designed & Developed by <span class="text-gradient fw-bold">Sonam Yadav</span></p>
+        <p class="mb-0" style="font-size: 0.8rem;">© 2026. B.Tech Computer Science Portfolio.</p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 1000,
+        once: true
+      });
+
+      // Active link highlighting on scroll
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (scrollY >= sectionTop - 150) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href").includes(current)) {
+            link.classList.add("active");
+          }
+        });
+      });
+    </script>
+    <footer> ... </footer>
+
+    <button id="scrollTop" class="btn-scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+
+      function switchTheme(e) {
+        if (e.target.checked) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          // Yahan aap light mode ke colors set kar sakte hain
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      }
+
+      toggleSwitch.addEventListener('change', switchTheme, false);
+
+      document.getElementById('downloadBtn').addEventListener('click', function () {
+        const status = document.getElementById('downloadStatus');
+
+        // Animation trigger
+        status.style.display = 'block';
+
+        // 5 seconds baad message gayab ho jayega
+        setTimeout(() => {
+          status.style.display = 'none';
+        }, 5000);
+      });</script>
+</body>
+
+</html>
